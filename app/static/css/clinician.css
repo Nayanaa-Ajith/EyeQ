@@ -1,0 +1,74 @@
+.clinician-container {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    color: white;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.clinician-container h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+.clinician-container label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+}
+
+.clinician-container input[type="text"],
+.clinician-container input[type="number"],
+.clinician-container input[type="file"] {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.clinician-container input:focus {
+    outline: none;
+    border: 1px solid #3b82f6;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+.clinician-container button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(to right, #3b82f6, #6366f1);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    box-shadow: 0 10px 24px rgba(99, 102, 241, 0.4);
+    transition: 0.3s ease;
+}
+
+.clinician-container button:hover {
+    transform: scale(1.03);
+}
+
+.clinician-container .logout-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    font-weight: bold;
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+.clinician-container .logout-link:hover {
+    text-decoration: underline;
+}

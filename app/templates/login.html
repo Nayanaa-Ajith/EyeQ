@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - EyeQ{% endblock %}
+
+{% block content %}
+<div class="form-section">
+  <div class="form-card">
+    <h2>Login to EyeQ</h2>
+    <p>Access your secure dashboard</p>
+    <form method="POST">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter your email" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter your password" required>
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

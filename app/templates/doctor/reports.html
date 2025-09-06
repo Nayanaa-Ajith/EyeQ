@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Dashboard | EyeQ{% endblock %}
+
+{% block content %}
+
+<style>
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.filter-container {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-container select,
+.filter-container input {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.filter-container input {
+    width: 200px;
+}
+
+</style>
+
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h2>Welcome Dr. {{ current_user.username }}</h2>
+
+        <!-- Filter Section -->
+        <div class="filter-container">
+            <select id="filterType">
+                <option value="all">Filter By</option>
+                <option value="id">Patient ID</option>
+                <option value="name">Name</option>
+                <option value="date">Date</option>
+            </select>
+
+            <input type="text" id="filterInput" placeholder="Enter value...">
+        </div>
+    </div>
+
+    <p style="margin-bottom: 30px;">Below are the reports for your patients:</p>
+
+    {% if patients %}
+    <div class="doctor-dashboard-container" id="patientList">
+        {% for patient in patients %}
+        <div class="report-card enhanced-card" 
+             data-id="{{ patient.patient_id }}" 
+             data-name="{{ patient.name|lower }}" 
+             data-date="{{ patient.created_at.strftime('%Y-%m-%d') }}">
+             
+            <!-- Patient Image -->
+            {% if patient.image_path %}
+            <div class="patient-image-container">
+            <img src="{{ url_for('static', filename=patient.image_path.replace('static/', '').replace('static\\', '').replace('\\', '/')) }}" 
+     alt="Retina Image">
+            </div>
+            {% endif %}
+
+            <!-- Patient Info -->
+            <div class="patient-info">
+                <h3 class="patient-name">{{ patient.name }}</h3>
+                <table class="mini-report-table">
+                    <tr><th>Patient ID</th><td>{{ patient.patient_id }}</td></tr>
+                    <tr><th>Age</th><td>{{ patient.age }}</td></tr>
+                    <tr><th>Address</th><td>{{ patient.address }}</td></tr>
+                    <tr><th>Diagnosis</th><td>{{ patient.diagnosis }}</td></tr>
+                    <tr><th>Confidence</th><td>{{ patient.confidence }}%</td></tr>
+                    <tr><th>Date</th><td>{{ patient.created_at.strftime('%Y-%m-%d') }}</td></tr>
+                </table>
+                
+                <!-- 🔹 Grad-CAM Overlays -->
+               <h4 style="margin-top:15px;">Grad-CAM Overlays</h4>
+               <div style="display:flex; flex-wrap:wrap; gap:15px;">
+               {% for g in [patient.gradcam1, patient.gradcam2, patient.gradcam3, patient.gradcam4] if g %}
+               <img src="{{ url_for('static', filename=g.replace('static/', '').replace('static\\','').replace('\\','/')) }}"
+               width="200" style="border:1px solid #ccc; border-radius:6px;">
+               {% endfor %}
+               </div>
+
+                <!-- Buttons -->
+                <div class="view-report-button">
+                    <a href="{{ url_for('doctor.report_pdf', patient_id=patient.id) }}"
+                       class="cta-button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        📄 View PDF Report
+                    </a>
+                    <a href="{{ url_for('doctor.edit_report', patient_id=patient.id) }}"
+                       class="btn btn-warning">
+                      ✏️ Edit
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No patients available.</p>
+    {% endif %}
+</div>
+
+<script>
+document.getElementById("filterInput").addEventListener("keyup", function() {
+    let filterType = document.getElementById("filterType").value;
+    let filterValue = this.value.toLowerCase();
+    let patients = document.querySelectorAll("#patientList .report-card");
+
+    patients.forEach(function(card) {
+        let id = card.getAttribute("data-id").toLowerCase();
+        let name = card.getAttribute("data-name").toLowerCase();
+        let date = card.getAttribute("data-date").toLowerCase();
+
+        let match = false;
+        if (filterType === "id" && id.includes(filterValue)) match = true;
+        else if (filterType === "name" && name.includes(filterValue)) match = true;
+        else if (filterType === "date" && date.includes(filterValue)) match = true;
+        else if (filterType === "all" && (id.includes(filterValue) || name.includes(filterValue) || date.includes(filterValue))) match = true;
+
+        card.style.display = match ? "flex" : "none";
+    });
+});
+</script>
+
+{% endblock %}

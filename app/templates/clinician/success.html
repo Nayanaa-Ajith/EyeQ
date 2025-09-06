@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Diagnosis Complete - EyeQ{% endblock %}
+
+{% block content %}
+<div class="form-section">
+  <div class="form-card">
+    <h2>PREVIEW</h2>
+
+    <p><strong>Patient ID:</strong> {{ result.pid }}</p>
+    <p><strong>Name:</strong> {{ result.name }}</p>
+    <p><strong>Age:</strong> {{ result.age }}</p>
+    <p><strong>Address:</strong> {{ result.address }}</p>
+
+    {% if result.image %}
+      <p><strong>Uploaded Image:</strong></p>
+      <img src="{{ url_for('static', filename=result.image.replace('static/', '').replace('static\\', '').replace('\\', '/')) }}" 
+           alt="Fundus Image" width="300" 
+           style="margin: 15px 0; border: 1px solid #ccc; border-radius: 8px;">
+    {% endif %}
+
+    <h3>🔍 Top 4 Predictions with Grad-CAM</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+      {% for disease in result.top_4 %}
+        <div style="text-align: center;">
+          <p><strong>{{ disease }}</strong></p>
+          {% if result.gradcams[disease] %}
+            <img src="{{ url_for('static', filename=result.gradcams[disease]['overlay'].replace('app/static/', '').replace('static\\', '').replace('\\', '/')) }}" 
+                 alt="Grad-CAM {{ disease }}" width="200" 
+                 style="border: 1px solid #ccc; border-radius: 8px; margin-bottom: 8px;">
+            <p>Confidence: {{ result.gradcams[disease]['confidence'] }}%</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <h3>📊 Confidence Scores Chart</h3>
+    {% if result.chart_path %}
+       <img src="{{ url_for('static', filename=result.chart_path) }}" 
+       alt="Confidence Scores Chart" width="400"
+       style="margin: 15px 0; border: 1px solid #ccc; border-radius: 8px;">
+
+    {% endif %}
+
+    <p><strong>Confidence Score (Top Prediction):</strong> {{ result.confidence }}%</p>
+
+    <a class="cta-button" href="{{ url_for('clinician.dashboard') }}">Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

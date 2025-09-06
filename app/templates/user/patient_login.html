@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Patient Login - EyeQ{% endblock %}
+
+{% block content %}
+<div class="form-section">
+  <div class="form-card">
+    <h2>Patient Portal</h2>
+    <p>Enter your Patient ID to view your reports.</p>
+    <form method="POST">
+      <label>Patient ID</label>
+      <input type="number" name="patient_id" placeholder="Enter Patient ID" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

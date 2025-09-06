@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - EyeQ{% endblock %}
+
+{% block content %}
+
+<style>
+.report-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.report-card {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 15px;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.patient-image-container img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.view-report-button a {
+    text-decoration: none;
+    background-color: #4CAF50;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: inline-block;
+}
+</style>
+
+<div class="dashboard">
+    <h2>Welcome, {{ current_user.username }}</h2>
+    <p>Here are your available reports:</p>
+
+    {% if reports %}
+    <div class="report-grid">
+        {% for report in reports %}
+        <div class="report-card">
+            {% if report.image_path %}
+            <div class="patient-image-container">
+                <img src="{{ url_for('static', filename=report.image_path.replace('\\','/').replace('static/','')) }}" 
+                     alt="Patient Image">
+            </div>
+            {% endif %}
+
+            <h3>Patient: {{ report.name }} (Age: {{ report.age }})</h3>
+            <p><strong>Address:</strong> {{ report.address }}</p>
+            <p><strong>Diagnosis:</strong> {{ report.diagnosis }} (Confidence: {{ report.confidence }}%)</p>
+            <p><strong>Date:</strong> {{ report.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+
+            {% if report.report_path %}
+            <div class="view-report-button">
+                <a href="{{ url_for('static', filename=report.report_path.replace('\\','/').replace('static/','')) }}" 
+                   target="_blank"
+                   rel="noopener noreferrer">
+                   📄 View PDF Report
+                </a>
+            </div>
+            {% else %}
+            <p class="no-reports">No report file available.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="no-reports">No reports available at the moment.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

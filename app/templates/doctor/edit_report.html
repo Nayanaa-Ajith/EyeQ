@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.edit-report-container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: #1e2a47;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    color: white;
+}
+
+.edit-report-container h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+    color: #ffffff;
+}
+
+.back-button {
+    display: inline-block;
+    margin-bottom: 15px;
+    background: #2196f3;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #0b79d0;
+}
+
+.edit-report-form .form-group {
+    margin-bottom: 15px;
+}
+
+.edit-report-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.edit-report-form input,
+.edit-report-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.edit-report-form input {
+    height: 38px;
+}
+
+.edit-report-form textarea {
+    resize: none;
+}
+
+.save-button {
+    background: #4caf50;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.save-button:hover {
+    background: #3d8b40;
+}
+</style>
+
+<div class="edit-report-container">
+    <a href="{{ url_for('doctor.dashboard') }}" class="back-button">← Home</a>
+
+    <h2>Edit Report - {{ patient.name }}</h2>
+    <form method="POST" class="edit-report-form">
+        
+        <div class="form-group">
+            <label>Diagnosis</label>
+            <input type="text" name="diagnosis" value="{{ patient.diagnosis }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Notes</label>
+            <textarea name="notes" rows="4">{{ patient.notes }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Prescription</label>
+            <textarea name="prescription" rows="4">{{ patient.prescription }}</textarea>
+        </div>
+
+        <button type="submit" class="save-button">💾 Save</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>
+        {% if current_user.is_authenticated %}
+            {% if current_user.role == 'user' %}
+                My Dashboard - EyeQ
+            {% elif current_user.role == 'doctor' %}
+                Doctor Dashboard - EyeQ
+            {% elif current_user.role == 'clinician' %}
+                Clinician Dashboard - EyeQ
+            {% else %}
+                EyeQ
+            {% endif %}
+        {% else %}
+            {% block title %}EyeQ{% endblock %}
+        {% endif %}
+    </title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <!-- Navbar Section -->
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('main.home') }}">Home</a></li>
+            <li><a href="{{ url_for('main.about') }}">About</a></li>
+
+            {% if current_user.is_authenticated %}
+                {% if current_user.role == 'user' %}
+                    <li><a href="{{ url_for('user.dashboard') }}">My Dashboard</a></li>
+                {% elif current_user.role == 'doctor' %}
+                    <li><a href="{{ url_for('doctor.dashboard') }}">Doctor Dashboard</a></li>
+                {% elif current_user.role == 'clinician' %}
+                    <li><a href="{{ url_for('clinician.dashboard') }}">Clinician Dashboard</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('auth.logout') }}">Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('auth.login') }}">Login</a></li>
+                <li><a href="{{ url_for('auth.register') }}">Register</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Home Button Section (Only on non-home pages) -->
+    {% if request.path != url_for('main.home') %}
+        <div style="text-align: left; margin: 20px;">
+            <a href="{{ url_for('main.home') }}" 
+               style="
+                   padding: 8px 16px;
+                   background-color: #0072ff;
+                   color: #fff;
+                   text-decoration: none;
+                   font-size: 15px;
+                   border-radius: 5px;
+                   font-weight: bold;">
+                ← Home
+            </a>
+        </div>
+    {% endif %}
+
+    <!-- Page Content -->
+    <main>
+    {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - EyeQ{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 40px 20px;">
+    
+    <!-- Left: Text -->
+    <div class="hero-text" style="flex: 1 1 500px; padding: 20px;">
+      <h1>Welcome to <span class="text-gradient">EyeQ</span></h1>
+      <p>
+        Your Vision-Our Priority!
+      </p>
+      <a href="{{ url_for('auth.register') }}" class="cta-button">Get Started</a>
+    </div>
+
+    <!-- Right: Image -->
+    <div class="hero-image" style="flex: 1 1 400px; padding: 20px; text-align: center;">
+      <img src="{{ url_for('static', filename='images/eyeq-hero.png') }}" alt="EyeQ Banner" style="max-width: 100%; border-radius: 24px; box-shadow: 0px 12px 32px rgba(0, 0, 0, 0.25);">
+    </div>
+    
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,2 @@
+original_filename,top1,top2,top3,top4,confidence,ARMD_gradcam,DN_gradcam,CRVO_gradcam,ERM_gradcam
+5.png,ARMD,DN,CRVO,ERM,32.64,app/static/gradcams\gradcam_ARMD.png,app/static/gradcams\gradcam_DN.png,app/static/gradcams\gradcam_CRVO.png,app/static/gradcams\gradcam_ERM.png

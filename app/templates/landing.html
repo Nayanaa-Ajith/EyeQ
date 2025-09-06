@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome - EyeQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #101935, #202b5a);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .landing-container {
+      max-width: 1000px;
+      width: 90%;
+      padding: 60px 40px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .landing-text {
+      flex: 1 1 480px;
+      padding: 20px;
+    }
+
+    .landing-text h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #3b82f6, #9333ea);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .landing-text p {
+      font-size: 1.25rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .cta-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: bold;
+      background: linear-gradient(to right, #3b82f6, #6366f1);
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .cta-button:hover {
+      transform: scale(1.05);
+    }
+
+    .landing-image {
+      flex: 1 1 400px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .landing-image img {
+      max-width: 100%;
+      border-radius: 30px;
+      box-shadow: 0 12px 30px rgba(255, 255, 255, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .landing-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .landing-image {
+        margin-top: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="landing-container">
+    <div class="landing-text">
+      <h1>Welcome to EyeQ</h1>
+      <p>
+        Revolutionizing ocular disease detection and making eye care accessible, accurate, and patient-focused.<br>
+        <strong>Your vision is our priority!</strong>
+      </p>
+      <a href="{{ url_for('main.home') }}" class="cta-button">Begin Your Journey</a>
+    </div>
+
+    <div class="landing-image">
+      <img src="{{ url_for('static', filename='images/eyeq-landing.png') }}" alt="Welcome to EyeQ">
+    </div>
+  </div>
+
+</body>
+</html>

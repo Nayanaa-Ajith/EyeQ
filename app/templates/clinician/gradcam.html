@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Grad-CAM Overlay{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px; margin: auto; padding: 20px;">
+    <h2>Grad-CAM Results</h2>
+
+    {% if original_image %}
+    <div style="margin-bottom: 20px;">
+        <h4>Original Image:</h4>
+        <img src="{{ original_image }}" alt="Original" style="max-width:100%; height:auto; border: 1px solid #ccc; padding: 5px;">
+    </div>
+    {% endif %}
+
+    {% if gradcam_images %}
+    <div style="margin-bottom: 20px;">
+        <h4>Grad-CAM Overlay(s):</h4>
+        {% for disease, overlay_path in gradcam_images.items() %}
+        <div style="margin-bottom: 15px;">
+            <p><strong>{{ disease }}</strong></p>
+            <img src="{{ url_for('static', filename=overlay_path) }}" alt="{{ disease }} overlay" 
+                 style="max-width:100%; height:auto; border: 1px solid #ccc; padding: 5px;">
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if predictions %}
+    <div style="margin-bottom: 20px;">
+        <h4>Predictions:</h4>
+        <ul>
+            {% for i in range(predictions|length) %}
+                <li>{{ predictions[i] }} (Confidence: {{ confidence[i]|round(2) }})</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('clinician.dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Report - {{ report.name }}{% endblock %}
+
+{% block content %}
+<section class="report-detail">
+  <h2>EyeQ - {{ current_user.username }}</h2>
+
+  <div class="report-info">
+    <p><strong>Patient Name:</strong> {{ report.name }}</p>
+    <p><strong>Age:</strong> {{ report.age }}</p>
+    <p><strong>Address:</strong> {{ report.address }}</p>
+    
+    <p><strong>Top Diagnoses:</strong></p>
+    <ol>
+      <li>{{ report.diagnosis }}</li>
+    </ol>
+    
+    <p><strong>Top Confidence:</strong> {{ report.confidence }}%</p>
+    
+    <p><strong>Prescription / Advice:</strong></p>
+    <ol>
+      <li>{{ report.prescription or "Not available" }}</li>
+    </ol>
+    
+    {% if report.image_path %}
+      <img src="{{ url_for('static', filename=report.image_path.replace('\\','/')) }}" 
+           alt="Patient Scan" style="max-width:400px; margin-top:20px;">
+    {% endif %}
+
+    {% if report.report_path %}
+      <div class="view-report-button" style="margin-top:20px;">
+        <a href="{{ url_for('static', filename=report.report_path.replace('\\','/')) }}"
+           class="cta-button" target="_blank" rel="noopener noreferrer">
+           📄 Download Full PDF Report
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
